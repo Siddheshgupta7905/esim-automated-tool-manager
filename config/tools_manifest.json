@@ -1,0 +1,74 @@
+{
+  "esim_version": "2.4",
+  "tools": {
+    "ngspice": {
+      "description": "Mixed-level/mixed-signal circuit simulator",
+      "min_version": "36",
+      "version_cmd": ["ngspice", "--version"],
+      "version_regex": "ngspice-(\\d+)",
+      "install": {
+        "Linux": ["sudo", "apt-get", "install", "-y", "ngspice"],
+        "Windows": ["winget", "install", "--id", "Ngspice.Ngspice", "-e", "--accept-package-agreements", "--accept-source-agreements"],
+        "Darwin": ["brew", "install", "ngspice"]
+      },
+      "update": {
+        "Linux": ["sudo", "apt-get", "install", "--only-upgrade", "-y", "ngspice"],
+        "Windows": ["winget", "upgrade", "--id", "Ngspice.Ngspice", "-e"],
+        "Darwin": ["brew", "upgrade", "ngspice"]
+      },
+      "dependencies": ["python3"]
+    },
+    "kicad": {
+      "description": "Schematic capture and PCB design suite",
+      "min_version": "6.0.0",
+      "version_cmd": ["kicad-cli", "--version"],
+      "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+      "install": {
+        "Linux": ["sudo", "apt-get", "install", "-y", "kicad"],
+        "Windows": ["winget", "install", "--id", "KiCad.KiCad", "-e", "--accept-package-agreements", "--accept-source-agreements"],
+        "Darwin": ["brew", "install", "--cask", "kicad"]
+      },
+      "update": {
+        "Linux": ["sudo", "apt-get", "install", "--only-upgrade", "-y", "kicad"],
+        "Windows": ["winget", "upgrade", "--id", "KiCad.KiCad", "-e"],
+        "Darwin": ["brew", "upgrade", "--cask", "kicad"]
+      },
+      "dependencies": ["python3"]
+    },
+    "ghdl": {
+      "description": "Open-source VHDL simulator for digital/mixed-signal design",
+      "min_version": "1.0.0",
+      "version_cmd": ["ghdl", "--version"],
+      "version_regex": "GHDL\\s+(\\d+\\.\\d+\\.\\d+)",
+      "install": {
+        "Linux": ["sudo", "apt-get", "install", "-y", "ghdl"],
+        "Windows": ["choco", "install", "ghdl", "-y"],
+        "Darwin": ["brew", "install", "ghdl"]
+      },
+      "update": {
+        "Linux": ["sudo", "apt-get", "install", "--only-upgrade", "-y", "ghdl"],
+        "Windows": ["choco", "upgrade", "ghdl", "-y"],
+        "Darwin": ["brew", "upgrade", "ghdl"]
+      },
+      "dependencies": []
+    },
+    "verilator": {
+      "description": "Open-source Verilog/SystemVerilog simulator",
+      "min_version": "4.0",
+      "version_cmd": ["verilator", "--version"],
+      "version_regex": "Verilator\\s+(\\d+\\.\\d+)",
+      "install": {
+        "Linux": ["sudo", "apt-get", "install", "-y", "verilator"],
+        "Windows": ["choco", "install", "verilator", "-y"],
+        "Darwin": ["brew", "install", "verilator"]
+      },
+      "update": {
+        "Linux": ["sudo", "apt-get", "install", "--only-upgrade", "-y", "verilator"],
+        "Windows": ["choco", "upgrade", "verilator", "-y"],
+        "Darwin": ["brew", "upgrade", "verilator"]
+      },
+      "dependencies": []
+    }
+  },
+  "python_dependencies": ["PyQt5", "matplotlib", "numpy"]
+}
